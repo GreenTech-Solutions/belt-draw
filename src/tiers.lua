@@ -1,6 +1,6 @@
 --- the base game tiers, or the belt name for a tier from another mod
 ---@alias BeltTier "normal"|"fast"|"express"|"turbo"|string
----@alias BeltTierData {name: BeltTier, tool: string, preview_tool: string, string: string, entities: {belt: string, underground_belt: string, splitter: string?}, dummy: string?}
+---@alias BeltTierData {name: BeltTier, tool: string, preview_tool: string, string: string?, localised_name: LocalisedString?, entities: {belt: string, underground_belt: string, splitter: string?}, dummy: string?}
 
 ---@type table<BeltTier, BeltTierData>
 local tiers = {
@@ -71,7 +71,7 @@ for name, belt in pairs(prototypes.get_entity_filtered({ { filter = "type", type
         name = name,
         tool = "belt-draw-" .. name,
         preview_tool = "belt-draw-" .. name .. "-preview",
-        string = "entity-name." .. name,
+        localised_name = belt.localised_name,
         entities = {
           belt = name,
           underground_belt = underground_belt.name,

@@ -126,7 +126,8 @@ function set_tool(player, belt_tier, notify)
 
       if notify then
         player.create_local_flying_text({
-          text = { tier_info.string },
+          ---@diagnostic disable-next-line: assign-type-mismatch
+          text = tier_info.localised_name or { tier_info.string },
           create_at_cursor = true
         })
       end

@@ -25,8 +25,8 @@ script.on_event(defines.events.on_player_cursor_stack_changed, function(event)
       local tier = get_belt_tier_for_entity_name(cursor_entity_or_ghost_name)
       if tier and state.current_tier ~= tier then
         -- the checker reads the nested locale table as a LuaGuiElement
-        ---@diagnostic disable-next-line: missing-fields
-        local text = { "belt-draw.tier-updated", { tiers[tier].string } } ---@type LocalisedString
+        ---@diagnostic disable-next-line: missing-fields, assign-type-mismatch
+        local text = { "belt-draw.tier-updated", tiers[tier].localised_name or { tiers[tier].string } } ---@type LocalisedString
         player.create_local_flying_text {
           text = text,
           position = player.position,
